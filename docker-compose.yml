@@ -1,0 +1,39 @@
+services:
+
+  inference:
+
+    build:
+      context: .
+      dockerfile: Dockerfile.inference
+
+    container_name: inference_service
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./model_registry:/app/model_registry
+
+    restart: unless-stopped
+
+
+  training:
+
+    build:
+      context: .
+      dockerfile: Dockerfile.training
+
+    container_name: training_service
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./model_registry:/app/model_registry
+      - ./data:/app/data
+
+    profiles:
+      - train
